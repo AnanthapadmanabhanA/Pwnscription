@@ -49,6 +49,13 @@ BSI-commissioned assessments of ten networked devices across five categories. Pu
 - Write-ups: <https://insinuator.net/2021/01/manimed-part-1/>
 - **Lesson:** a thorough, methodical, coordinated, government-backed study - and proof that clinical protocols (HL7) are an injection surface, not just plumbing.
 
+## Diagnostics & lab instruments
+
+### Illumina Universal Copy Service (UCS) - DNA sequencers (2023)
+A line of Illumina **genomic sequencing instruments** shipped with **Universal Copy Service (UCS)**, a bundled background component that moves data off the instrument. CISA and the FDA issued coordinated communications after two flaws were found in it. The first, **binding to an unrestricted IP address** (CWE-1327), let UCS v2.x listen on all interfaces - including ones reachable from the network rather than just the local host. The second, **execution with unnecessary privileges** (CWE-250) in UCS v1.x and v2.x, meant an unauthenticated actor could upload and run code at the operating-system level and then change settings, configuration, or software, or read sensitive data on the instrument. Affected products included the iSeq 100, MiniSeq, MiSeq and MiSeqDx, NextSeq 500/550 and 550Dx, and iScan.
+- Advisory: CISA **ICSMA-23-117-01** - <https://www.cisa.gov/news-events/ics-medical-advisories/icsma-23-117-01>. CVE-2023-1968 (unrestricted IP bind, CVSS 3.1 base **10.0**) and CVE-2023-1966 (unnecessary privileges, CVSS 3.1 base 7.4). Vendor: <https://support.illumina.com/downloads/illumina-universal-copy-service-1-0.html>.
+- **Lesson:** a diagnostic instrument is a medical device, and its real attack surface is often not the clinical application but the always-running helper service bundled beside it. A background service that binds to every interface and runs with more privilege than it needs turns "on the lab network" into remote, unauthenticated code execution. The patient-safety path runs through the *result*: tampered sequencing or diagnostic output feeds clinical decisions, and genomic data is about as sensitive as PHI gets. Enumerate the background services a device ships with, and the interfaces and privilege level each one runs at - not just the UI you were handed.
+
 ## Component-level vulns that hit *many* devices at once
 
 These are why SBOMs exist: one library, many victims.
