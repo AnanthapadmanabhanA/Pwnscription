@@ -22,6 +22,7 @@ A practical toolbox, grouped by the surface it serves ([04 · Attack Surface](04
 - **Orthanc** - lightweight open-source DICOM server; perfect lab target/receiver. <https://www.orthanc-server.com/>
 - **Evil-DICOM** - library for manipulating DICOM objects (useful for malformed-object/parser testing). <https://github.com/rexcardan/Evil-DICOM>
 - **wadoscope** - DICOMweb (QIDO/WADO/STOW) offensive toolkit for the HTTP layer: endpoint discovery and fingerprinting, plus web-layer checks (unauthenticated access, CORS, BOLA/IDOR on study UIDs, SSRF, stored XSS in metadata). Complements the DIMSE-focused tools above. <https://github.com/AnanthapadmanabhanA/wadoscope>
+- **medscope** - read-only fingerprint → CVE recon across medical protocols: identifies the product and version behind a DICOMweb (Orthanc `/system`, HTTP `Server` header) or FHIR (`/metadata` CapabilityStatement) service and cross-references verified advisories, reporting a conservative *affected* vs *review* verdict rather than a bald "vulnerable." Recon sibling to wadoscope. <https://github.com/AnanthapadmanabhanA/medscope>
 
 ### HL7 v2 / FHIR / LIS
 - **Mirth Connect / NextGen Connect** - interface engine to send, receive, transform, and replay HL7/FHIR. <https://github.com/nextgenhealthcare/connect>
