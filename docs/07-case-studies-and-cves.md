@@ -84,7 +84,8 @@ Imaging archives and the cloud imaging services increasingly expose studies over
 
 ### HL7 v2's trust problem (ongoing; see ManiMed)
 HL7 v2 over MLLP is frequently unauthenticated and unvalidated; crafted messages can spoof orders/results or inject into downstream systems and devices.
-- **Lesson:** integrity of clinical messaging = integrity of clinical decisions. Test it.
+- **Concrete example - dcm4chee-arc-light `ADT^A40` patient merge (2026):** CISA **ICSMA-26-288-02** assigned **CVE-2026-105667** to the dcm4che archive's HL7 listener, which in its default configuration accepts `ADT^A40` patient-merge messages without authenticating the sending application (**CWE-306**, CVSS 3.1 7.5 / 4.0 8.7). A remote sender can reassign studies and related workflow records from one patient identity to another, and the archive's unmerge does not reverse the change. Advisory: <https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-288-02>; record: <https://nvd.nist.gov/vuln/detail/CVE-2026-105667>.
+- **Lesson:** integrity of clinical messaging = integrity of clinical decisions. Test it. An unauthenticated administrative message like a patient merge is a direct integrity-and-safety path: the next clinician may be looking at another patient's imaging, and "undo" is not guaranteed.
 
 ---
 
