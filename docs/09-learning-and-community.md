@@ -11,6 +11,7 @@ Where to keep learning after this repo, and the communities that make medical-de
 - **The IoT Hacker's Handbook** - Aditya Gupta. UART/JTAG/SPI/BLE/ZigBee/firmware fundamentals.
 - **Medical Device Cybersecurity for Engineers and Manufacturers** - Wirth, Gates, Smith (Artech House). The defender's/manufacturer's view - invaluable context for a tester.
 - **Do No Harm: Protecting Connected Medical Devices…** - Matthew Fisher. The regulatory/privacy/threat-landscape picture for hospitals and devices.
+- **Hacking Medical Devices: A Hands-On Guide to Penetration Testing** - Ananthapadmanabhan A (2026). A practitioner-focused, hands-on walkthrough of penetration testing medical devices. <https://www.amazon.com/dp/B0HV232MX8>
 - **Gray Hat Hacking: The Ethical Hacker's Handbook** - broad offensive reference for building base skills.
 
 ## Courses & training with real labs
